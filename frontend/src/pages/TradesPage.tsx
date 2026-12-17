@@ -482,13 +482,13 @@ export function TradesPage() {
                       setSelectedTradeForInspector(null);
                       setActiveTrade(t);
                     }}
-                    className={`w-full rounded-xl border p-3 text-left transition ${
+                    className={`w-full rounded-xl border p-3.5 text-left transition active:scale-[0.99] ${
                       selected
                         ? 'border-cyan-400/50 bg-cyan-500/12'
                         : 'border-white/8 bg-white/[0.02]'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="font-mono-num text-xs font-bold text-white">
                           {t.id}
@@ -513,11 +513,24 @@ export function TradesPage() {
                         })}
                       </span>
                     </div>
-                    <div className="font-mono-num mt-1.5 flex justify-between text-[11px] text-slate-400">
+                    <div className="font-mono-num mt-2 flex items-center justify-between text-[11px] text-slate-300">
                       <span>
                         {formatPrice(t.entryPrice, 1)} → {formatPrice(t.exitPrice, 1)}
                       </span>
-                      <span>{formatDuration(t.holdingDurationSeconds)}</span>
+                      <span className="text-slate-400">
+                        {formatDuration(t.holdingDurationSeconds)}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between border-t border-white/5 pt-2 text-[10px] text-slate-400">
+                      <span className="font-mono-num">
+                        Fees:{' '}
+                        <span className="text-rose-300">
+                          {formatMoney(-t.feesUsd, currency, usdToInrRate, hideBalances, {
+                            signed: true,
+                          })}
+                        </span>
+                      </span>
+                      <span className="text-cyan-300">Tap for chart →</span>
                     </div>
                   </button>
                 );

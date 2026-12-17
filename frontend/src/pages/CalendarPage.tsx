@@ -104,9 +104,9 @@ export function CalendarPage() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
       {/* Heatmap Calendar */}
-      <GlassCard accent="cyan" className="xl:col-span-8">
+      <GlassCard accent="cyan" className="md:col-span-7 xl:col-span-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 text-cyan-400" />
@@ -161,7 +161,7 @@ export function CalendarPage() {
         <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
           {monthCells.map((cell, idx) => {
             if (!cell.dateKey || cell.dayNum === null) {
-              return <div key={`empty-${idx}`} className="h-16 sm:h-20" />;
+              return <div key={`empty-${idx}`} className="h-14 sm:h-20" />;
             }
 
             const isSelected = cell.dateKey === selectedDayKey;
@@ -183,7 +183,7 @@ export function CalendarPage() {
                 type="button"
                 onClick={() => setSelectedDayKey(cell.dateKey!)}
                 style={bgStyle}
-                className={`flex h-16 flex-col justify-between rounded-xl border p-1.5 text-left transition sm:h-20 sm:p-2 ${
+                className={`flex h-14 flex-col justify-between rounded-xl border p-1 text-left transition sm:h-20 sm:p-2 ${
                   isSelected
                     ? 'border-cyan-400 ring-1 ring-cyan-400/50'
                     : cell.tradeCount > 0
@@ -225,7 +225,7 @@ export function CalendarPage() {
       </GlassCard>
 
       {/* Selected Day Trades Drawer */}
-      <GlassCard accent="violet" className="xl:col-span-4">
+      <GlassCard accent="violet" className="md:col-span-5 xl:col-span-4">
         <div className="mb-3 border-b border-white/10 pb-3">
           <div className="text-[11px] tracking-wider text-slate-400 uppercase">
             Selected IST Day

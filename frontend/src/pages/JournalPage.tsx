@@ -130,15 +130,15 @@ export function JournalPage() {
       </div>
 
       {/* Split Journal Workspace */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         {/* Trade Selector List */}
-        <GlassCard className="lg:col-span-5">
+        <GlassCard className="md:col-span-5">
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-300 uppercase">
             <BookOpen className="h-4 w-4 text-cyan-400" />
             <span>Select Trade to Journal</span>
           </div>
 
-          <div className="max-h-[520px] space-y-2 overflow-y-auto pr-1">
+          <div className="max-h-56 space-y-2 overflow-y-auto pr-1 md:max-h-[520px]">
             {filteredTrades.map((t) => {
               const active = selectedTrade?.id === t.id;
               return (
@@ -192,7 +192,7 @@ export function JournalPage() {
         </GlassCard>
 
         {/* Journal Editor */}
-        <GlassCard accent="violet" className="lg:col-span-7">
+        <GlassCard accent="violet" className="md:col-span-7">
           {!selectedTrade ? (
             <div className="py-16 text-center text-sm text-slate-400">
               No trades in active filter to journal.
@@ -233,7 +233,7 @@ export function JournalPage() {
                 <div className="mb-2 text-xs font-medium text-slate-300">
                   Discipline Score (1 = Impulsive, 5 = Textbook Execution)
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {([1, 2, 3, 4, 5] as const).map((score) => {
                     const active = (selectedTrade.journal?.disciplineScore ?? 0) >= score;
                     return (
@@ -241,7 +241,7 @@ export function JournalPage() {
                         key={score}
                         type="button"
                         onClick={() => updateCurrentJournal({ disciplineScore: score })}
-                        className={`flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono-num text-xs font-bold transition ${
+                        className={`flex min-h-[40px] min-w-[48px] items-center justify-center gap-1 rounded-xl border px-3 py-1.5 font-mono-num text-xs font-bold transition active:scale-95 ${
                           active
                             ? 'border-amber-400/50 bg-amber-500/20 text-amber-200'
                             : 'border-white/10 bg-white/5 text-slate-400 hover:text-white'

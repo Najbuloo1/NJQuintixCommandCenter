@@ -178,8 +178,8 @@ export function AnalyticsPage() {
       </div>
 
       {/* Charts: By IST Hour & By Weekday */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <GlassCard accent="violet" className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <GlassCard accent="violet" className="md:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h2 className="font-display text-sm font-bold text-white">
@@ -191,7 +191,7 @@ export function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="h-72 w-full">
+          <div className="h-60 w-full sm:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hourChartData}>
                 <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />
@@ -246,7 +246,7 @@ export function AnalyticsPage() {
           </div>
         </GlassCard>
 
-        <GlassCard accent="cyan" className="lg:col-span-5">
+        <GlassCard accent="cyan" className="md:col-span-5">
           <div className="mb-3">
             <h2 className="font-display text-sm font-bold text-white">
               Net P&L by Weekday (IST)
@@ -256,7 +256,7 @@ export function AnalyticsPage() {
             </p>
           </div>
 
-          <div className="h-72 w-full">
+          <div className="h-60 w-full sm:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekdayChartData}>
                 <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />

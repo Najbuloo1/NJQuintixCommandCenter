@@ -34,10 +34,10 @@ import {
 } from '../utils/format';
 
 const SPAN_CLASS: Record<string, string> = {
-  full: 'lg:col-span-12',
-  'two-thirds': 'lg:col-span-8',
-  half: 'lg:col-span-6',
-  'one-third': 'lg:col-span-4',
+  full: 'md:col-span-12 lg:col-span-12',
+  'two-thirds': 'md:col-span-12 lg:col-span-8',
+  half: 'md:col-span-6 lg:col-span-6',
+  'one-third': 'md:col-span-6 lg:col-span-4',
 };
 
 export function CommandCenterPage() {
@@ -297,7 +297,7 @@ export function CommandCenterPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 text-right text-[11px]">
+              <div className="grid w-full grid-cols-3 gap-2 rounded-xl border border-white/8 bg-slate-950/50 p-2.5 text-left text-[11px] sm:w-auto sm:border-0 sm:bg-transparent sm:p-0 sm:text-right sm:gap-3">
                 <div>
                   <div className="text-slate-500">Spot Index</div>
                   <div className="font-mono-num text-slate-200">
@@ -305,7 +305,7 @@ export function CommandCenterPage() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">24h High/Low</div>
+                  <div className="text-slate-500">24h Range</div>
                   <div className="font-mono-num text-slate-200">
                     ${Math.round(ticker.high24h / 1000)}k / ${Math.round(ticker.low24h / 1000)}k
                   </div>
@@ -454,8 +454,115 @@ export function CommandCenterPage() {
                 No open margined positions on Delta Exchange India.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-xs">
+              <>
+                {/* Phone Card View (no horizontal table scroll) */}
+                <div className="space-y-2.5 md:hidden">
+                  {positions.map((pos) => {
+                    const liqDistPct =
+                      pos.liquidationPrice && pos.markPrice > 0
+                        ? (Math.abs(pos.markPrice - pos.liquidationPrice) /
+                            pos.markPrice) *
+                          100
+                        : null;
+                    const pnlPctOnMargin =
+                      pos.margin > 0 ? (pos.unrealizedPnl / pos.margin) * 100 : 0;
+
+                    return (
+                      <div
+                        key={pos.id}
+                        className="rounded-xl border border-white/10 bg-slate-950/60 p-3.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="font-display text-sm font-bold text-white">
+                              {pos.productSymbol}
+                            </span>
+                            <span
+                              className={`font-mono-num rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                                pos.side === 'long'
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : 'bg-rose-500/15 text-rose-300'
+                              }`}
+                            >
+                              {pos.side} {pos.leverage}x
+                            </span>
+                          </div>
+                          <div className="text-right">
+                            <AnimatedNumber
+                              value={pos.unrealizedPnl}
+                              hideValue={hideBalances}
+                              formatter={(v) =>
+                                formatMoney(v, currency, usdToInrRate, false, {
+                                  signed: true,
+                                })
+                              }
+                              className={`text-sm font-bold ${
+                                pos.unrealizedPnl >= 0
+                                  ? 'text-emerald-300'
+                                  : 'text-rose-300'
+                              }`}
+                            />
+                            <div
+                              className={`font-mono-num text-[10px] ${
+                                pnlPctOnMargin >= 0
+                                  ? 'text-emerald-400'
+                                  : 'text-rose-400'
+                              }`}
+                            >
+                              {hideBalances ? '••%' : formatPercent(pnlPctOnMargin)} ROE
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/5 pt-2.5 text-xs">
+                          <div>
+                            <div className="text-[10px] text-slate-500">Size</div>
+                            <div className="font-mono-num text-slate-200">
+                              {hideBalances
+                                ? '••••'
+                                : formatBtcQty(pos.sizeContracts, pos.contractValue)}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-[10px] text-slate-500">Margin</div>
+                            <div className="font-mono-num text-slate-200">
+                              {formatMoney(
+                                pos.margin,
+                                currency,
+                                usdToInrRate,
+                                hideBalances,
+                              )}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-[10px] text-slate-500">Entry → Mark</div>
+                            <div className="font-mono-num text-slate-200">
+                              {formatPrice(pos.entryPrice, 1)} →{' '}
+                              <span className="text-cyan-300">
+                                {formatPrice(pos.markPrice, 1)}
+                              </span>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-[10px] text-slate-500">Liquidation</div>
+                            <div className="font-mono-num text-rose-300">
+                              {formatPrice(pos.liquidationPrice, 1)}
+                              {liqDistPct !== null && (
+                                <span className="ml-1 text-[10px] text-slate-400">
+                                  ({liqDistPct.toFixed(1)}%)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Tablet & Desktop Table */}
+                <div className="hidden overflow-x-auto md:block">
+                <table className="w-full min-w-[680px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-white/10 text-[11px] tracking-wider text-slate-400 uppercase">
                       <th className="pb-2.5 font-medium">Contract</th>
@@ -555,6 +662,7 @@ export function CommandCenterPage() {
                   </tbody>
                 </table>
               </div>
+              </>
             )}
           </div>
         );
@@ -863,8 +971,8 @@ export function CommandCenterPage() {
         </div>
       )}
 
-      {/* Bento Dashboard Grid */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      {/* Bento Dashboard Grid (Phone 1-col, Tablet 2-col/12-col, Desktop 12-col) */}
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-12">
         {visibleCards.map((item, idx) => {
           const meta = DASHBOARD_CARDS_CATALOG.find((c) => c.id === item.id);
           if (!meta) return null;
